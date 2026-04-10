@@ -1,0 +1,469 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="striker_interceptor_drone">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <self_collide>false</self_collide>
+
+    <link name="base_link">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.029125</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.029125</iyy>
+          <iyz>0</iyz>
+          <izz>0.055225</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.47 0.47 0.11</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <collision name="left_skid_collision">
+        <pose>0 0.125 -0.17 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.36 0.03 0.03</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="right_skid_collision">
+        <pose>0 -0.125 -0.17 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.36 0.03 0.03</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="base_link_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>2.12 2.12 2.12</scale>
+            <uri>model://striker_interceptor_drone/meshes/iris.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.76 0.78 0.80 1</ambient>
+          <diffuse>0.86 0.88 0.90 1</diffuse>
+          <specular>0.18 0.18 0.18 1</specular>
+        </material>
+      </visual>
+
+      <visual name="top_canopy_visual">
+        <pose>0 0 0.19 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.12</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.96 0.64 0.14 1</ambient>
+          <diffuse>1.00 0.74 0.20 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
+          <emissive>0.14 0.09 0.01 1</emissive>
+        </material>
+        <transparency>0.12</transparency>
+      </visual>
+
+      <visual name="nose_accent_visual">
+        <pose>0.22 0 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.08 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.00 0.97 0.88 1</ambient>
+          <diffuse>1.00 0.97 0.88 1</diffuse>
+          <emissive>0.10 0.07 0.03 1</emissive>
+        </material>
+        <transparency>0.04</transparency>
+      </visual>
+
+      <visual name="beacon_visual">
+        <pose>0 0 0.265 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.065</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>1.00 0.86 0.22 1</ambient>
+          <diffuse>1.00 0.86 0.22 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
+          <emissive>0.58 0.40 0.06 1</emissive>
+        </material>
+        <transparency>0.02</transparency>
+      </visual>
+
+      <visual name="port_marker_visual">
+        <pose>0.05 0.24 0.13 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.035 0.06</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.00 0.78 0.16 1</ambient>
+          <diffuse>1.00 0.78 0.16 1</diffuse>
+          <emissive>0.22 0.14 0.03 1</emissive>
+        </material>
+      </visual>
+
+      <visual name="starboard_marker_visual">
+        <pose>0.05 -0.24 0.13 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.035 0.06</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.00 1.00 1.00 1</ambient>
+          <diffuse>1.00 1.00 1.00 1</diffuse>
+          <emissive>0.18 0.18 0.18 1</emissive>
+        </material>
+      </visual>
+
+      <visual name="tail_fin_visual">
+        <pose>-0.20 0 0.16 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.04 0.14</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.00 0.70 0.16 1</ambient>
+          <diffuse>1.00 0.70 0.16 1</diffuse>
+          <emissive>0.18 0.12 0.03 1</emissive>
+        </material>
+      </visual>
+
+      <gravity>true</gravity>
+      <velocity_decay>
+        <linear>0.02</linear>
+        <angular>0.02</angular>
+      </velocity_decay>
+    </link>
+
+    <link name="imu_link">
+      <pose>0 0 0.02 0 0 0</pose>
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-05</iyy>
+          <iyz>0</iyz>
+          <izz>1e-05</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <joint name="imu_joint" type="revolute">
+      <child>imu_link</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <use_parent_model_frame>true</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <link name="rotor_0">
+      <pose>0.13 -0.22 0.023 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+      <collision name="rotor_0_collision">
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.128</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rotor_0_visual">
+        <geometry>
+          <mesh>
+            <scale>1.72 1.72 1.72</scale>
+            
+            <uri>model://striker_interceptor_drone/meshes/iris_prop_ccw.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <use_parent_model_frame>true</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <link name="rotor_1">
+      <pose>-0.13 0.2 0.023 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+      <collision name="rotor_1_collision">
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.128</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rotor_1_visual">
+        <geometry>
+          <mesh>
+            <scale>1.72 1.72 1.72</scale>
+            
+            <uri>model://striker_interceptor_drone/meshes/iris_prop_ccw.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="rotor_1_joint" type="revolute">
+      <child>rotor_1</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <use_parent_model_frame>true</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <link name="rotor_2">
+      <pose>0.13 0.22 0.023 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+      <collision name="rotor_2_collision">
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.128</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rotor_2_visual">
+        <geometry>
+          <mesh>
+            <scale>1.72 1.72 1.72</scale>
+            
+            <uri>model://striker_interceptor_drone/meshes/iris_prop_cw.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="rotor_2_joint" type="revolute">
+      <child>rotor_2</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <use_parent_model_frame>true</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <link name="rotor_3">
+      <pose>-0.13 -0.2 0.023 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+      <collision name="rotor_3_collision">
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.128</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rotor_3_visual">
+        <geometry>
+          <mesh>
+            <scale>1.72 1.72 1.72</scale>
+            
+            <uri>model://striker_interceptor_drone/meshes/iris_prop_cw.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="rotor_3_joint" type="revolute">
+      <child>rotor_3</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <use_parent_model_frame>true</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <plugin name="triple_interceptor_scenario" filename="libtriple_interceptor_plugin.so">
+      <attacker_model>fast_attacker_drone</attacker_model>
+      <escort_model>escort_interceptor_drone</escort_model>
+      <pincer_model>pincer_interceptor_drone</pincer_model>
+      <attacker_startup_delay>0.5</attacker_startup_delay>
+      <attacker_takeoff_height>7.4</attacker_takeoff_height>
+      <attacker_takeoff_duration>2.5</attacker_takeoff_duration>
+      <attacker_cruise_speed>6.95</attacker_cruise_speed>
+      <attacker_post_target_margin>12.0</attacker_post_target_margin>
+      <attacker_ingress_x>-14.0</attacker_ingress_x>
+      <attacker_ingress_y>-4.8</attacker_ingress_y>
+      <attacker_ingress_z>7.3</attacker_ingress_z>
+      <attack_target_x>24.0</attack_target_x>
+      <attack_target_y>5.2</attack_target_y>
+      <attack_target_z>6.9</attack_target_z>
+      <attack_wave_amplitude>7.8</attack_wave_amplitude>
+      <attack_wave_cycles>5.6</attack_wave_cycles>
+      <attack_vertical_amplitude>2.1</attack_vertical_amplitude>
+      <attack_vertical_cycles>3.3</attack_vertical_cycles>
+      <attack_detection_progress>0.05</attack_detection_progress>
+      <interceptor_launch_delay_after_entry>1.3</interceptor_launch_delay_after_entry>
+      <striker_scramble_delay>0.35</striker_scramble_delay>
+      <striker_takeoff_height>8.5</striker_takeoff_height>
+      <striker_takeoff_duration>1.7</striker_takeoff_duration>
+      <striker_cruise_speed>5.7</striker_cruise_speed>
+      <striker_terminal_speed>6.35</striker_terminal_speed>
+      <striker_route_x>5.2</striker_route_x>
+      <striker_route_y>1.8</striker_route_y>
+      <striker_route_z>8.6</striker_route_z>
+      <striker_shadow_duration>3.7</striker_shadow_duration>
+      <striker_shadow_distance>5.7</striker_shadow_distance>
+      <striker_shadow_lateral>2.1</striker_shadow_lateral>
+      <escort_scramble_delay>0.0</escort_scramble_delay>
+      <escort_takeoff_height>8.0</escort_takeoff_height>
+      <escort_takeoff_duration>1.9</escort_takeoff_duration>
+      <escort_cruise_speed>5.35</escort_cruise_speed>
+      <escort_route_x>9.7</escort_route_x>
+      <escort_route_y>8.8</escort_route_y>
+      <escort_route_z>8.4</escort_route_z>
+      <escort_block_lead>8.8</escort_block_lead>
+      <escort_block_lateral>6.9</escort_block_lateral>
+      <escort_block_altitude_offset>1.0</escort_block_altitude_offset>
+      <escort_return_altitude>6.4</escort_return_altitude>
+      <escort_landing_rate>1.0</escort_landing_rate>
+      <pincer_scramble_delay>0.18</pincer_scramble_delay>
+      <pincer_takeoff_height>7.9</pincer_takeoff_height>
+      <pincer_takeoff_duration>1.9</pincer_takeoff_duration>
+      <pincer_cruise_speed>5.3</pincer_cruise_speed>
+      <pincer_route_x>9.3</pincer_route_x>
+      <pincer_route_y>-8.9</pincer_route_y>
+      <pincer_route_z>8.0</pincer_route_z>
+      <pincer_block_lead>8.4</pincer_block_lead>
+      <pincer_block_lateral>-6.8</pincer_block_lateral>
+      <pincer_block_altitude_offset>0.7</pincer_block_altitude_offset>
+      <pincer_return_altitude>6.1</pincer_return_altitude>
+      <pincer_landing_rate>1.0</pincer_landing_rate>
+      <safe_separation>1.2</safe_separation>
+      <impact_distance>0.78</impact_distance>
+      <force_impact_time>2.7</force_impact_time>
+      <entangled_chase_duration>3.3</entangled_chase_duration>
+      <entangled_sink_rate>3.2</entangled_sink_rate>
+      <entangled_drag>0.22</entangled_drag>
+      <entangled_ground_z>0.18</entangled_ground_z>
+    </plugin>
+  </model>
+</sdf>

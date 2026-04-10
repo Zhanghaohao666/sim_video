@@ -1,0 +1,145 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="moving_platform">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <self_collide>false</self_collide>
+
+    <link name="body">
+      <kinematic>true</kinematic>
+      <gravity>false</gravity>
+
+      <inertial>
+        <mass>450.0</mass>
+        <inertia>
+          <ixx>260.0</ixx>
+          <iyy>260.0</iyy>
+          <izz>380.0</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="pedestal_collision">
+        <pose>0 0 0.38 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.72 0.72 0.76</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="deck_collision">
+        <pose>0 0 0.72 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.6 2.0 0.18</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="landing_pad_collision">
+        <pose>0 0 0.825 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.5 1.2 0.03</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="pedestal_visual">
+        <pose>0 0 0.38 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.72 0.72 0.76</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.25 0.28 1</ambient>
+          <diffuse>0.26 0.31 0.35 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="deck_visual">
+        <pose>0 0 0.72 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.6 2.0 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.24 0.31 0.24 1</ambient>
+          <diffuse>0.3 0.38 0.31 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="landing_pad_visual">
+        <pose>0 0 0.825 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.5 1.2 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.88 0.82 0.22 1</ambient>
+          <diffuse>0.92 0.86 0.28 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_cross_x">
+        <pose>0 0 0.845 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.88 0.09 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_cross_y">
+        <pose>0 0 0.845 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.68 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arrow_visual">
+        <pose>0.9 0 0.845 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.42 0.12 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="platform_motion" filename="libplatform_motion_plugin.so">
+      <amp_x>14.0</amp_x>
+      <amp_y>8.2</amp_y>
+      <freq_x>0.31</freq_x>
+      <freq_y>0.26</freq_y>
+      <phase_x>0.0</phase_x>
+      <phase_y>0.65</phase_y>
+      <harmonic_x_amp>4.6</harmonic_x_amp>
+      <harmonic_y_amp>3.8</harmonic_y_amp>
+      <harmonic_x_freq>0.78</harmonic_x_freq>
+      <harmonic_y_freq>0.66</harmonic_y_freq>
+      <harmonic_x_phase>0.35</harmonic_x_phase>
+      <harmonic_y_phase>-0.55</harmonic_y_phase>
+    </plugin>
+  </model>
+</sdf>

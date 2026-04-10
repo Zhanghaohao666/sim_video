@@ -1,0 +1,158 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="moving_car">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+
+    <link name="body">
+      <kinematic>true</kinematic>
+      <gravity>false</gravity>
+
+      <inertial>
+        <mass>40.0</mass>
+        <inertia>
+          <ixx>8.0</ixx>
+          <iyy>20.0</iyy>
+          <izz>20.0</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="chassis_collision">
+        <pose>0 0 0.27 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.9 0.95 0.54</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="roof_pad_collision">
+        <pose>0 0 0.565 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.95 0.62 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="chassis_visual">
+        <pose>0 0 0.27 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.9 0.95 0.54</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.24 0.65 1</ambient>
+          <diffuse>0.07 0.3 0.75 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+
+      <visual name="roof_pad_visual">
+        <pose>0 0 0.565 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.95 0.62 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.78 0.15 1</ambient>
+          <diffuse>0.98 0.82 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_horizontal">
+        <pose>0 0 0.592 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.62 0.09 0.005</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_vertical">
+        <pose>0 0 0.592 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.09 0.42 0.005</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_front_left">
+        <pose>0.62 0.53 0.18 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_front_right">
+        <pose>0.62 -0.53 0.18 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rear_left">
+        <pose>-0.62 0.53 0.18 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rear_right">
+        <pose>-0.62 -0.53 0.18 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="car_trajectory" filename="libcar_trajectory_plugin.so">
+      <speed>1.6</speed>
+      <min_x>-8.0</min_x>
+      <max_x>8.0</max_x>
+      <lane_y>0.0</lane_y>
+    </plugin>
+  </model>
+</sdf>

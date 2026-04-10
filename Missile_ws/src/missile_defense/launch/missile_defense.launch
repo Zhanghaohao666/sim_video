@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- ── Arguments ──────────────────────────────────────────────────── -->
+  <arg name="paused"     default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui"        default="true"/>
+  <arg name="headless"   default="false"/>
+  <arg name="debug"      default="false"/>
+  <arg name="verbose"    default="false"/>
+  <arg name="launch_cli" default="false"/>
+
+  <!-- ── Gazebo ─────────────────────────────────────────────────────── -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"   value="$(find missile_defense)/worlds/missile_defense.world"/>
+    <arg name="paused"       value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui"          value="$(arg gui)"/>
+    <arg name="headless"     value="$(arg headless)"/>
+    <arg name="debug"        value="$(arg debug)"/>
+    <arg name="verbose"      value="$(arg verbose)"/>
+  </include>
+
+  <!-- ── Ballistic Missile Manager ─────────────────────────────────── -->
+  <!--
+    Handles:
+      - /launch_ballistic (in)   : spawn command
+      - /missile_states   (out)  : live positions/velocities (JSON)
+      - /intercepted_missile (in): notification to delete intercepted model
+      - /defense/miss_count (out): running miss total
+  -->
+  <node name="missile_manager"
+        pkg="missile_defense"
+        type="missile_manager.py"
+        output="screen"
+        respawn="false"
+        launch-prefix="">
+  </node>
+
+  <!-- ── Defense System ─────────────────────────────────────────────── -->
+  <!--
+    Handles:
+      - /missile_states       (in) : ballistic missile positions
+      - /intercepted_missile  (out): notify missile_manager of kills
+      - /defense/intercept_count (out): running intercept total
+  -->
+  <node name="defense_system"
+        pkg="missile_defense"
+        type="defense_system.py"
+        output="screen"
+        respawn="false">
+  </node>
+
+  <!-- ── Optional: interactive launch CLI in xterm ──────────────────── -->
+  <node if="$(arg launch_cli)"
+        name="launch_cli"
+        pkg="missile_defense"
+        type="launch_cli.py"
+        output="screen"
+        launch-prefix="xterm -e">
+  </node>
+
+</launch>

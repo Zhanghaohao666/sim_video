@@ -1,0 +1,7 @@
+build/
+devel/
+__pycache__/
+*.o
+*.so
+*.a
+*.pyc

@@ -1,0 +1,415 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="cargo_truck">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <self_collide>false</self_collide>
+
+    <link name="body">
+      <kinematic>true</kinematic>
+      <gravity>false</gravity>
+
+      <inertial>
+        <mass>8000.0</mass>
+        <inertia>
+          <ixx>6500.0</ixx>
+          <iyy>22000.0</iyy>
+          <izz>24000.0</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="cab_collision">
+        <pose>2.0 0 1.25 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.8 1.95 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="deck_collision">
+        <pose>-0.55 0 1.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>5.3 1.95 0.44</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="landing_pad_collision">
+        <pose>-2.0 0 1.285 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.75 1.3 0.07</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="cab_visual">
+        <pose>2.0 0 1.25 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.8 1.95 2.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.33 0.20 1</ambient>
+          <diffuse>0.33 0.39 0.24 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="windshield_visual">
+        <pose>2.62 0 1.43 0 0.32 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 1.45 1.0</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.22 0.28 0.65</ambient>
+          <diffuse>0.2 0.24 0.3 0.65</diffuse>
+        </material>
+      </visual>
+
+      <visual name="hood_visual">
+        <pose>2.82 0 0.84 0 0.08 0</pose>
+        <geometry>
+          <box>
+            <size>0.95 1.88 0.75</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.35 0.22 1</ambient>
+          <diffuse>0.35 0.4 0.26 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="deck_visual">
+        <pose>-0.55 0 1.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>5.3 1.95 0.44</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.25 0.29 0.18 1</ambient>
+          <diffuse>0.31 0.35 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="landing_pad_visual">
+        <pose>-2.0 0 1.285 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.75 1.3 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.86 0.82 0.18 1</ambient>
+          <diffuse>0.9 0.86 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_h1">
+        <pose>-2.0 0 1.325 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.75 0.1 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_h2">
+        <pose>-2.18 -0.24 1.325 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.42 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="pad_marking_h3">
+        <pose>-1.82 0.24 1.325 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.42 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="cargo_cover_left">
+        <pose>0.35 0.84 2.08 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.15 0.08 1.45</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.38 0.42 0.28 1</ambient>
+          <diffuse>0.42 0.46 0.31 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="cargo_cover_right">
+        <pose>0.35 -0.84 2.08 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.15 0.08 1.45</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.38 0.42 0.28 1</ambient>
+          <diffuse>0.42 0.46 0.31 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="cargo_cover_roof">
+        <pose>0.35 0 2.77 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.15 1.76 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.4 0.44 0.3 1</ambient>
+          <diffuse>0.45 0.49 0.34 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="front_bumper">
+        <pose>3.08 0 0.56 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 2.08 0.22</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.16 0.16 0.16 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="grille">
+        <pose>2.9 0 0.98 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 1.18 0.6</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.08 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="mirror_left">
+        <pose>2.36 1.1 1.52 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.07 0.18 0.24</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.08 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="mirror_right">
+        <pose>2.36 -1.1 1.52 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.07 0.18 0.24</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.08 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="spare_wheel">
+        <pose>-0.25 1.18 1.05 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.42</radius>
+            <length>0.24</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="storage_box_left">
+        <pose>-1.1 1.06 0.92 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.0 0.22 0.45</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.2 0.12 1</ambient>
+          <diffuse>0.22 0.24 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="storage_box_right">
+        <pose>-1.1 -1.06 0.92 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.0 0.22 0.45</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.2 0.12 1</ambient>
+          <diffuse>0.22 0.24 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="antenna">
+        <pose>1.55 -0.45 2.55 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.012</radius>
+            <length>0.85</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_fl_1">
+        <pose>2.45 1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_fr_1">
+        <pose>2.45 -1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_ml_1">
+        <pose>0.35 1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_mr_1">
+        <pose>0.35 -1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rl_1">
+        <pose>-1.45 1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rr_1">
+        <pose>-1.45 -1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rl_2">
+        <pose>-2.95 1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="wheel_rr_2">
+        <pose>-2.95 -1.12 0.48 1.5708 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.48</radius>
+            <length>0.28</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="truck_motion" filename="libtruck_motion_plugin.so" />
+  </model>
+</sdf>

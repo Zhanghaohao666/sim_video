@@ -1,0 +1,169 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="tracker_drone">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <gravity>false</gravity>
+
+      <inertial>
+        <mass>3.0</mass>
+        <inertia>
+          <ixx>0.08</ixx>
+          <iyy>0.08</iyy>
+          <izz>0.12</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="body_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.16</radius>
+            <length>0.12</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="body_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.16</radius>
+            <length>0.12</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.85 0.2 0.18 1</ambient>
+          <diffuse>0.88 0.22 0.2 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_x">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.95 0.06 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.18 0.18 1</ambient>
+          <diffuse>0.22 0.22 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_y">
+        <pose>0 0 0 0 0 1.5708</pose>
+        <geometry>
+          <box>
+            <size>0.95 0.06 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.18 0.18 1</ambient>
+          <diffuse>0.22 0.22 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_front_left">
+        <pose>0.38 0.38 0.03 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_front_right">
+        <pose>0.38 -0.38 0.03 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_rear_left">
+        <pose>-0.38 0.38 0.03 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_rear_right">
+        <pose>-0.38 -0.38 0.03 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="landing_skid_left">
+        <pose>0 0.14 -0.11 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.03 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.75 0.75 0.75 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="landing_skid_right">
+        <pose>0 -0.14 -0.11 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.03 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.75 0.75 0.75 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="drone_landing" filename="libdrone_landing_plugin.so">
+      <target_model>moving_car</target_model>
+      <pad_offset_x>0.0</pad_offset_x>
+      <pad_offset_y>0.0</pad_offset_y>
+      <pad_offset_z>0.72</pad_offset_z>
+      <tracking_height>4.4</tracking_height>
+      <lock_radius>0.28</lock_radius>
+      <touchdown_tolerance>0.05</touchdown_tolerance>
+      <horizontal_speed>2.2</horizontal_speed>
+      <vertical_speed>0.9</vertical_speed>
+      <descent_rate>0.24</descent_rate>
+    </plugin>
+  </model>
+</sdf>

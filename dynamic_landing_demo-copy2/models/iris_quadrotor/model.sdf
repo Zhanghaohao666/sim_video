@@ -1,0 +1,293 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="iris_quadrotor">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <self_collide>false</self_collide>
+
+    <link name="base_link">
+      <gravity>true</gravity>
+
+      <inertial>
+        <mass>1.52</mass>
+        <inertia>
+          <ixx>0.0347563</ixx>
+          <iyy>0.0458929</iyy>
+          <izz>0.0977</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <velocity_decay>
+        <linear>0.02</linear>
+        <angular>0.02</angular>
+      </velocity_decay>
+
+      <collision name="body_collision">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.2 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="skid_left_collision">
+        <pose>0 0.13 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.03 0.03</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="skid_right_collision">
+        <pose>0 -0.13 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.03 0.03</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="body_visual">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.2 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.88 0.88 0.88 1</ambient>
+          <diffuse>0.92 0.92 0.92 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="battery_visual">
+        <pose>0 0 0.11 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 0.1 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_diag_1">
+        <pose>0 0 0.04 0 0 0.53</pose>
+        <geometry>
+          <box>
+            <size>0.6 0.035 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.24 0.24 0.24 1</ambient>
+          <diffuse>0.28 0.28 0.28 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_diag_2">
+        <pose>0 0 0.04 0 0 -0.53</pose>
+        <geometry>
+          <box>
+            <size>0.6 0.035 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.24 0.24 0.24 1</ambient>
+          <diffuse>0.28 0.28 0.28 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="motor_0">
+        <pose>0.22 -0.13 0.06 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="motor_1">
+        <pose>-0.2 0.13 0.06 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="motor_2">
+        <pose>0.22 0.13 0.06 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="motor_3">
+        <pose>-0.2 -0.13 0.06 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.14 0.14 0.14 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_0">
+        <pose>0.22 -0.13 0.1 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.012</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 0.55</ambient>
+          <diffuse>0.12 0.12 0.12 0.55</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_1">
+        <pose>-0.2 0.13 0.1 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.012</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 0.55</ambient>
+          <diffuse>0.12 0.12 0.12 0.55</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_2">
+        <pose>0.22 0.13 0.1 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.012</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 0.55</ambient>
+          <diffuse>0.12 0.12 0.12 0.55</diffuse>
+        </material>
+      </visual>
+
+      <visual name="prop_3">
+        <pose>-0.2 -0.13 0.1 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.012</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 0.55</ambient>
+          <diffuse>0.12 0.12 0.12 0.55</diffuse>
+        </material>
+      </visual>
+
+      <visual name="gps_mast">
+        <pose>0 0 0.21 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.012</radius>
+            <length>0.16</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.22 0.22 0.22 1</ambient>
+          <diffuse>0.26 0.26 0.26 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="gps_puck">
+        <pose>0 0 0.31 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.035</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.92 0.92 0.92 1</ambient>
+          <diffuse>0.94 0.94 0.94 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="camera_block">
+        <pose>0.1 0 -0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.06 0.06</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.14 0.14 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="skid_left_visual">
+        <pose>0 0.13 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.03 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.78 0.78 1</ambient>
+          <diffuse>0.82 0.82 0.82 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="skid_right_visual">
+        <pose>0 -0.13 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.03 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.78 0.78 1</ambient>
+          <diffuse>0.82 0.82 0.82 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="iris_autopilot" filename="libiris_autopilot_plugin.so">
+      <target_model>cargo_truck</target_model>
+      <landing_offset_x>-2.0</landing_offset_x>
+      <landing_offset_y>0.0</landing_offset_y>
+      <landing_offset_z>1.46</landing_offset_z>
+    </plugin>
+  </model>
+</sdf>

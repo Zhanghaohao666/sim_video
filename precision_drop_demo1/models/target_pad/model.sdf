@@ -1,0 +1,314 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="target_pad">
+    <static>true</static>
+    <self_collide>false</self_collide>
+
+    <link name="pad_link">
+      <pose>0 0 0.01 0 0 0</pose>
+
+      <collision name="pad_collision">
+        <geometry>
+          <cylinder>
+            <radius>1.35</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="outer_base">
+        <pose>0 0 0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>1.85</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.19 0.2 1</ambient>
+          <diffuse>0.18 0.19 0.2 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="white_target_disc">
+        <pose>0 0 0.04 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>1.35</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>0.12 0.12 0.12 1</emissive>
+        </material>
+      </visual>
+
+      <visual name="black_cross_x">
+        <pose>0 0 0.078 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.3 0.18 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="black_cross_y">
+        <pose>0 0 0.078 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 2.3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="center_dot">
+        <pose>0 0 0.095 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.22</radius>
+            <length>0.03</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.08 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="north_ring_post">
+        <pose>0 1.35 0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.055</radius>
+            <length>0.6</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="south_ring_post">
+        <pose>0 -1.35 0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.055</radius>
+            <length>0.6</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="east_ring_post">
+        <pose>1.35 0 0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.055</radius>
+            <length>0.6</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="west_ring_post">
+        <pose>-1.35 0 0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.055</radius>
+            <length>0.6</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+
+      <visual name="g_left">
+        <pose>-2.25 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="g_top">
+        <pose>-2.02 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.46 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="g_bottom">
+        <pose>-2.02 -3.12 0.54 0 0 0</pose>
+        <geometry><box><size>0.46 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="g_mid">
+        <pose>-1.97 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.28 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="g_right_low">
+        <pose>-1.80 -3.12 0.70 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.32</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="o_left">
+        <pose>-1.25 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="o_right">
+        <pose>-0.83 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="o_top">
+        <pose>-1.04 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="o_bottom">
+        <pose>-1.04 -3.12 0.54 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="a1_left">
+        <pose>-0.18 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a1_right">
+        <pose>0.24 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a1_top">
+        <pose>0.03 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a1_mid">
+        <pose>0.03 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="l_left">
+        <pose>0.86 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="l_bottom">
+        <pose>1.06 -3.12 0.54 0 0 0</pose>
+        <geometry><box><size>0.36 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="a2_left">
+        <pose>1.86 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a2_right">
+        <pose>2.28 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a2_top">
+        <pose>2.07 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a2_mid">
+        <pose>2.07 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="r_left">
+        <pose>2.90 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="r_top">
+        <pose>3.11 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="r_mid">
+        <pose>3.11 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="r_right_top">
+        <pose>3.32 -3.12 1.02 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.34</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="r_leg">
+        <pose>3.24 -3.12 0.68 0 0 -0.88</pose>
+        <geometry><box><size>0.46 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="e_left">
+        <pose>4.00 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="e_top">
+        <pose>4.19 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.38 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="e_mid">
+        <pose>4.15 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.30 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="e_bottom">
+        <pose>4.19 -3.12 0.54 0 0 0</pose>
+        <geometry><box><size>0.38 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="a3_left">
+        <pose>4.96 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a3_right">
+        <pose>5.38 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.14 0.04 0.72</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a3_top">
+        <pose>5.17 -3.12 1.18 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="a3_mid">
+        <pose>5.17 -3.12 0.86 0 0 0</pose>
+        <geometry><box><size>0.42 0.04 0.14</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
